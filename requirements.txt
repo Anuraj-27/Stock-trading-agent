@@ -5,3 +5,6 @@ yfinance
 python-dotenv
 streamlit
 alpaca-py
+streamlit-authenticator
+PyYAML
+bcrypt

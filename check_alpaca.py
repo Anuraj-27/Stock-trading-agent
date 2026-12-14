@@ -1,19 +1,22 @@
 import os
-from dotenv import load_dotenv
+
 from alpaca.trading.client import TradingClient
+from dotenv import load_dotenv
 
-load_dotenv()
 
-api_key = os.getenv("APCA_API_KEY_ID")
-api_secret = os.getenv("APCA_API_SECRET_KEY")
+def main():
+    load_dotenv()
+    key = os.getenv("APCA_API_KEY_ID")
+    secret = os.getenv("APCA_API_SECRET_KEY")
+    if not key or not secret:
+        raise SystemExit("Missing Alpaca paper trading credentials.")
 
-print(f"Loaded API Key: {api_key[:5]}... (length: {len(api_key) if api_key else 0})")
+    try:
+        TradingClient(key, secret, paper=True).get_account()
+    except Exception:
+        raise SystemExit("Connection failed. Check your credentials and network.") from None
+    print("Connected to Alpaca Paper Trading.")
 
-try:
-    client = TradingClient(api_key, api_secret, paper=True)
-    account = client.get_account()
-    print("\nSUCCESS! Connected to Alpaca Paper Trading.")
-    print(f"Alpaca Cash Balance: ${float(account.cash):,.2f}")
-    print(f"Alpaca Portfolio Value: ${float(account.portfolio_value):,.2f}")
-except Exception as e:
-    print(f"\nCONNECTION FAILED: {str(e)}")
+
+if __name__ == "__main__":
+    main()

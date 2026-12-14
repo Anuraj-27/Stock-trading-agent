@@ -182,3 +182,14 @@ cython_debug/
 
 .Stock-trading-agent/
 config.yaml
+# Local credentials and trading data
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+.config-*.tmp
